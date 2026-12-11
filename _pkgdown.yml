@@ -1,7 +1,8 @@
 url: https://peernisse.github.io/ggsuppress/
 template:
   bootstrap: 5
-includes:
-  in_header: |
-    <meta name="google-site-verification" content="BAg2kuNhTSxKODo_b09NGwxMJ-rIBK_8Wsrolsa_Juc" />
+  includes:
+    in_header: |
+      <meta name="google-site-verification" content="BAg2kuNhTSxKODo_b09NGwxMJ-rIBK_8Wsrolsa_Juc"/>
+
 
