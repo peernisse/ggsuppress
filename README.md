@@ -24,7 +24,7 @@ automatically plotted at a proxy value and given distinct symbology.
 You can install the development version of ggsuppress like so:
 
 ``` r
-devtools::install_github("peernisse/ggsuppress")
+# devtools::install_github("peernisse/ggsuppress")
 ```
 
 ## Example Small Number Suppression
@@ -74,7 +74,7 @@ ggplot(groundwater, aes(x = Sample_Date, y = Numeric_Result, color = Parameter))
 
 ## Example Column Chart Small Number Suppression
 
-Column charts with samll number suppression can be achieved with the
+Column charts with small-number suppression can be achieved with the
 `geom_col_suppressed()` with the data status represented by the column
 fill alpha value.
 

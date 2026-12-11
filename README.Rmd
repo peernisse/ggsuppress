@@ -79,7 +79,7 @@ ggplot(groundwater, aes(x = Sample_Date, y = Numeric_Result, color = Parameter))
 
 ## Example Column Chart Small Number Suppression
 
-Column charts with samll number suppression can be achieved with the `geom_col_suppressed()`
+Column charts with small-number suppression can be achieved with the `geom_col_suppressed()`
 with the data status represented by the column fill alpha value. 
 
 ```{r example_columns}
