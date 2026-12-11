@@ -1,6 +1,6 @@
 Package: ggsuppress
 Title: Add Data Censoring to ggplot2 Plots
-Version: 0.0.0.9000
+Version: 0.0.1
 Authors@R: 
     person("Peter", "EerNisse", , "peernisse@gmail.com", role = c("aut", "cre"))
 Description: Provides 'ggplot2' geoms and scales for public health 
