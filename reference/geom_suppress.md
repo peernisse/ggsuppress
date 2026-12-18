@@ -46,6 +46,34 @@ geom_line_suppressed(
   show.legend = NA,
   inherit.aes = TRUE
 )
+
+geom_text_suppressed(
+  mapping = NULL,
+  data = NULL,
+  position = "identity",
+  ...,
+  threshold = 11,
+  proxy_value = 0,
+  suppress_na = FALSE,
+  suppressed_label = "*",
+  na.rm = FALSE,
+  show.legend = NA,
+  inherit.aes = TRUE
+)
+
+geom_label_suppressed(
+  mapping = NULL,
+  data = NULL,
+  position = "identity",
+  ...,
+  threshold = 11,
+  proxy_value = 0,
+  suppress_na = FALSE,
+  suppressed_label = "*",
+  na.rm = FALSE,
+  show.legend = NA,
+  inherit.aes = TRUE
+)
 ```
 
 ## Arguments
@@ -107,3 +135,9 @@ geom_line_suppressed(
   them. This is most useful for helper functions that define both data
   and aesthetics and shouldn't inherit behaviour from the default plot
   specification, e.g. annotation_borders().
+
+- suppressed_label:
+
+  Character string used to replace the `label` aesthetic for suppressed
+  values (e.g., `"*"`, `"<11"`, or `"ND"`). Set to `NULL` to keep
+  original labels. Defaults to `"*"`.

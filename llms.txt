@@ -12,7 +12,11 @@ You can install the development version of ggsuppress like so:
 
 ``` r
 
-# devtools::install_github("peernisse/ggsuppress")
+# Github
+devtools::install_github("peernisse/ggsuppress")
+
+# R-Universe
+install.packages('ggsuppress', repos = c('https://peernisse.r-universe.dev', 'https://cloud.r-project.org'))
 ```
 
 ## Example Small Number Suppression
@@ -80,6 +84,10 @@ ggplot(overdoses, aes(x = month_date, y = count, fill = county)) +
 
 ![](reference/figures/README-example_columns-1.png)
 
+## See Also
+
+[{edxtras}: Data validation tools](https://peernisse.github.io/edxtras/)
+
 # Package index
 
 ## All functions
@@ -87,6 +95,8 @@ ggplot(overdoses, aes(x = month_date, y = count, fill = county)) +
 - [`geom_point_suppressed()`](https://peernisse.github.io/ggsuppress/reference/geom_suppress.md)
   [`geom_col_suppressed()`](https://peernisse.github.io/ggsuppress/reference/geom_suppress.md)
   [`geom_line_suppressed()`](https://peernisse.github.io/ggsuppress/reference/geom_suppress.md)
+  [`geom_text_suppressed()`](https://peernisse.github.io/ggsuppress/reference/geom_suppress.md)
+  [`geom_label_suppressed()`](https://peernisse.github.io/ggsuppress/reference/geom_suppress.md)
   : Geometries for Small-Number Suppression
 - [`groundwater`](https://peernisse.github.io/ggsuppress/reference/groundwater.md)
   : Mock Groundwater Monitoring Dataset

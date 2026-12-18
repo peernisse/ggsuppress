@@ -12,7 +12,11 @@ You can install the development version of ggsuppress like so:
 
 ``` r
 
-# devtools::install_github("peernisse/ggsuppress")
+# Github
+devtools::install_github("peernisse/ggsuppress")
+
+# R-Universe
+install.packages('ggsuppress', repos = c('https://peernisse.r-universe.dev', 'https://cloud.r-project.org'))
 ```
 
 ## Example Small Number Suppression
@@ -79,3 +83,7 @@ ggplot(overdoses, aes(x = month_date, y = count, fill = county)) +
 ```
 
 ![](reference/figures/README-example_columns-1.png)
+
+## See Also
+
+[{edxtras}: Data validation tools](https://peernisse.github.io/edxtras/)

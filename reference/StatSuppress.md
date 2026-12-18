@@ -1,5 +1,14 @@
 # Internal ggproto object for suppression
 
-`StatSuppress` handles the calculation of suppressed values, comparing
-the `y` aesthetic against a threshold and replacing it with a proxy
-value. Missing values (NAs) are ignored and passed through unchanged.
+Internal ggproto object for suppression
+
+## Usage
+
+``` r
+StatSuppress
+```
+
+## Format
+
+An object of class `StatSuppress` (inherits from `Stat`, `ggproto`,
+`gg`) of length 4.
