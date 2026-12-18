@@ -4,9 +4,13 @@
 \name{StatSuppress}
 \alias{StatSuppress}
 \title{Internal ggproto object for suppression}
+\format{
+An object of class \code{StatSuppress} (inherits from \code{Stat}, \code{ggproto}, \code{gg}) of length 4.
+}
+\usage{
+StatSuppress
+}
 \description{
-\code{StatSuppress} handles the calculation of suppressed values, comparing
-the \code{y} aesthetic against a threshold and replacing it with a proxy value.
-Missing values (NAs) are ignored and passed through unchanged.
+Internal ggproto object for suppression
 }
 \keyword{internal}

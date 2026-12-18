@@ -5,6 +5,8 @@
 \alias{geom_point_suppressed}
 \alias{geom_col_suppressed}
 \alias{geom_line_suppressed}
+\alias{geom_text_suppressed}
+\alias{geom_label_suppressed}
 \title{Geometries for Small-Number Suppression}
 \usage{
 geom_point_suppressed(
@@ -45,6 +47,34 @@ geom_line_suppressed(
   show.legend = NA,
   inherit.aes = TRUE
 )
+
+geom_text_suppressed(
+  mapping = NULL,
+  data = NULL,
+  position = "identity",
+  ...,
+  threshold = 11,
+  proxy_value = 0,
+  suppress_na = FALSE,
+  suppressed_label = "*",
+  na.rm = FALSE,
+  show.legend = NA,
+  inherit.aes = TRUE
+)
+
+geom_label_suppressed(
+  mapping = NULL,
+  data = NULL,
+  position = "identity",
+  ...,
+  threshold = 11,
+  proxy_value = 0,
+  suppress_na = FALSE,
+  suppressed_label = "*",
+  na.rm = FALSE,
+  show.legend = NA,
+  inherit.aes = TRUE
+)
 }
 \arguments{
 \item{mapping}{Set of aesthetic mappings created by \code{aes()}.}
@@ -77,6 +107,10 @@ but unobserved levels are omitted.}
 combining with them. This is most useful for helper functions that define both
 data and aesthetics and shouldn't inherit behaviour from the default plot
 specification, e.g. annotation_borders().}
+
+\item{suppressed_label}{Character string used to replace the \code{label} aesthetic
+for suppressed values (e.g., \code{"*"}, \code{"<11"}, or \code{"ND"}). Set to \code{NULL} to
+keep original labels. Defaults to \code{"*"}.}
 }
 \description{
 These geoms automatically apply small-number suppression rules to your data.

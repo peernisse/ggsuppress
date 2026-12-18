@@ -102,3 +102,58 @@ geom_line_suppressed <- function(mapping = NULL, data = NULL, position = "identi
     params = list(threshold = threshold, proxy_value = proxy_value, suppress_na = suppress_na, na.rm = na.rm, ...)
   )
 }
+
+#' @param suppressed_label Character string used to replace the `label` aesthetic 
+#'   for suppressed values (e.g., `"*"`, `"<11"`, or `"ND"`). Set to `NULL` to 
+#'   keep original labels. Defaults to `"*"`.
+#' @rdname geom_suppress
+#' @export
+geom_text_suppressed <- function(mapping = NULL, data = NULL, position = "identity",
+                                 ..., threshold = 11, proxy_value = 0,
+                                 suppress_na = FALSE, suppressed_label = "*",
+                                 na.rm = FALSE, show.legend = NA, inherit.aes = TRUE) {
+  
+  ggplot2::layer(
+    data = data,
+    mapping = mapping,
+    stat = StatSuppress,
+    geom = ggplot2::GeomText,
+    position = position,
+    show.legend = show.legend,
+    inherit.aes = inherit.aes,
+    params = list(
+      threshold = threshold,
+      proxy_value = proxy_value,
+      suppress_na = suppress_na,
+      suppressed_label = suppressed_label,
+      na.rm = na.rm,
+      ...
+    )
+  )
+}
+
+#' @rdname geom_suppress
+#' @export
+geom_label_suppressed <- function(mapping = NULL, data = NULL, position = "identity",
+                                  ..., threshold = 11, proxy_value = 0,
+                                  suppress_na = FALSE, suppressed_label = "*",
+                                  na.rm = FALSE, show.legend = NA, inherit.aes = TRUE) {
+  
+  ggplot2::layer(
+    data = data,
+    mapping = mapping,
+    stat = StatSuppress,
+    geom = ggplot2::GeomLabel,
+    position = position,
+    show.legend = show.legend,
+    inherit.aes = inherit.aes,
+    params = list(
+      threshold = threshold,
+      proxy_value = proxy_value,
+      suppress_na = suppress_na,
+      suppressed_label = suppressed_label,
+      na.rm = na.rm,
+      ...
+    )
+  )
+}
