@@ -132,4 +132,57 @@ test_that("geom_suppress handles dynamic threshold and proxy aesthetics with NAs
   expect_equal(plot_data$y, c(0.005, 0.001, 0.008))
 })
 
+# Test 5: geom_text_suppressed default masking and NULL override
+test_that("geom_text_suppressed shifts y and masks labels correctly", {
+  
+  df <- data.frame(
+    x = c("A", "B", "C"),
+    y = c(5, 15, 10)
+  )
+  
+  # 1. Test default behavior (threshold = 11, proxy_value = 0, suppressed_label = "*")
+  p_default <- ggplot(df, aes(x = x, y = y, label = y)) +
+    geom_text_suppressed()
+  
+  plot_data_default <- layer_data(p_default)
+  
+  expect_equal(plot_data_default$is_suppressed, c(TRUE, FALSE, TRUE))
+  expect_equal(plot_data_default$y, c(0, 15, 0))
+  expect_equal(plot_data_default$label, c("*", "15", "*"))
+  
+  # 2. Test turning off label masking with suppressed_label = NULL
+  p_unmasked <- ggplot(df, aes(x = x, y = y, label = y)) +
+    geom_text_suppressed(suppressed_label = NULL)
+  
+  plot_data_unmasked <- layer_data(p_unmasked)
+  
+  # y should still shift to 0, but the original label values remain unchanged
+  expect_equal(plot_data_unmasked$y, c(0, 15, 0))
+  expect_equal(plot_data_unmasked$label, c(5, 15, 10))
+})
 
+
+# Test 6: geom_label_suppressed with dynamic lab data and custom label text
+test_that("geom_label_suppressed works with dynamic thresholds and custom labels", {
+  
+  df <- data.frame(
+    x = c("A", "B", "C"),
+    y = c(0.005, NA, 0.008),
+    mdl = c(0.002, 0.002, NA)
+  )
+  
+  p <- ggplot(df, aes(x = x, y = y, label = y)) +
+    geom_label_suppressed(
+      aes(threshold = mdl, proxy = mdl / 2),
+      suppress_na = TRUE,
+      suppressed_label = "ND"
+    )
+  
+  plot_data <- layer_data(p)
+  
+  # Verify all 3 rows survived and row 2 was shifted to 1/2 MDL and labeled "ND"
+  expect_equal(nrow(plot_data), 3)
+  expect_equal(plot_data$is_suppressed, c(FALSE, TRUE, FALSE))
+  expect_equal(plot_data$y, c(0.005, 0.001, 0.008))
+  expect_equal(plot_data$label, c("0.005", "ND", "0.008"))
+})

@@ -1,20 +1,14 @@
 #' Internal ggproto object for suppression
-#'
-#' @description 
-#' `StatSuppress` handles the calculation of suppressed values, comparing 
-#' the `y` aesthetic against a threshold and replacing it with a proxy value.
-#' Missing values (NAs) are ignored and passed through unchanged.
-#' 
-#' @format NULL
-#' @usage NULL
 #' @keywords internal
 #' @export
 StatSuppress <- ggplot2::ggproto("StatSuppress", ggplot2::Stat,
   
   required_aes = c("x"), 
-  optional_aes = c("y", "threshold", "proxy"), 
+  # Added "label" so ggplot2 passes it through to compute_group
+  optional_aes = c("y", "threshold", "proxy", "label"), 
   
-  compute_group = function(data, scales, threshold = 11, proxy_value = 0, suppress_na = FALSE) {
+  compute_group = function(data, scales, threshold = 11, proxy_value = 0, 
+                           suppress_na = FALSE, suppressed_label = NULL) {
     
     if (is.null(data$y)) {
       stop("geom_suppress requires the 'y' aesthetic.")
@@ -25,18 +19,22 @@ StatSuppress <- ggplot2::ggproto("StatSuppress", ggplot2::Stat,
     
     is_na_y <- is.na(data$y)
     
-    # NEW ROBUST LOGIC:
-    # 1. Is it a valid number that is strictly less than a valid threshold?
     is_below_threshold <- !is_na_y & !is.na(active_threshold) & (data$y < active_threshold)
-    
-    # 2. Is it a missing value that we are supposed to suppress?
     is_suppressed_na <- is_na_y & suppress_na
     
-    # 3. Combine them. This guarantees TRUE or FALSE, never NA.
     data$is_suppressed <- is_below_threshold | is_suppressed_na
     
-    # Apply the proxy value. If a row is NOT suppressed, data$y remains unchanged.
+    # Shift y to the proxy value
     data$y <- ifelse(data$is_suppressed, active_proxy, data$y)
+    
+    # Mask the label text if a label aesthetic and suppressed_label are provided
+    if (!is.null(data$label) && !is.null(suppressed_label)) {
+      data$label <- ifelse(
+        data$is_suppressed, 
+        as.character(suppressed_label), 
+        as.character(data$label)
+      )
+    }
     
     return(data)
   }
